@@ -1198,13 +1198,24 @@ html[data-background=christmas] body{
 .tile .leaf:before{content:attr(data-value);display:block;position:absolute;width:100%;top:0;color:#351e13;font:900 1em/1.30 Arial,sans-serif;transform:scale(.98,1.24);text-shadow:0 .014em #fff6}
 .tile .lower:before{top:-100%}
 .tile:after{content:"";position:absolute;inset:46% 0;z-index:5;background:linear-gradient(#4d3621,#ffe0a4 38%,#895427 68%,#392313) left/8% 100% no-repeat,linear-gradient(#4d3621,#ffe0a4 38%,#895427 68%,#392313) right/8% 100% no-repeat,linear-gradient(#59331b) center/100% .016em no-repeat}
-.tile .outgoing{animation:foldUp .19s ease-in forwards}
-.tile .incoming{animation:foldDown .20s .19s ease-out both}
-@keyframes foldUp{to{transform:rotateX(-90deg);filter:brightness(.55)}}
-@keyframes foldDown{from{transform:rotateX(90deg);filter:brightness(.55)}}
-.holiday.three .wood{font-size:min(8.45cqw,82px)}
-#page-christmas .xm-scene{padding-top:48px;padding-bottom:100px}
 
+.wood .tile{perspective:2.75em}
+.wood .tile:has(.flap){z-index:2}
+.wood .flap{position:absolute;inset:0 0 50%;transform-origin:center bottom;transform-style:preserve-3d;z-index:3;animation:scoreTurn var(--turn) linear both}
+.wood .flap .leaf{height:100%;top:0;transform:translateZ(.015em)}
+.wood .flap .lower{transform-origin:center;transform:rotateX(180deg) translateZ(.015em)}
+.wood .flap:after{content:"";position:absolute;top:-.015em;left:4%;width:92%;height:.03em;background:linear-gradient(#f8ce8e,#884522);transform:rotateX(90deg)}
+.wood .flap .leaf:after,.wood .cast{content:"";position:absolute;inset:0;background:#351b0a;border-radius:inherit;pointer-events:none;animation:scoreShade var(--turn) linear both}
+.wood .cast{top:50%;z-index:1;background:linear-gradient(#2b1305,#48240d77);animation-name:scoreCast}
+@keyframes scoreTurn{
+ 0%{transform:rotateX(0);animation-timing-function:cubic-bezier(.45,0,.78,.54)}
+ 50%{transform:rotateX(-90deg);animation-timing-function:cubic-bezier(.29,.4,.69,.87)}
+ 84%{transform:rotateX(-180deg);animation-timing-function:ease-out}
+ 92%{transform:rotateX(-162deg);animation-timing-function:ease-in}
+ 100%{transform:rotateX(-180deg)}
+}
+@keyframes scoreShade{0%,84%,100%{opacity:0}50%{opacity:.46}92%{opacity:.08}}
+@keyframes scoreCast{0%,100%{opacity:0}50%{opacity:.74}84%{opacity:.2}}
 #xmNow{display:block;font:900 clamp(68px,21cqw,137px)/1.1 Inter,sans-serif;color:#ffda87;margin-top:24px}
 #page-christmas [hidden]{display:none!important}
 </style></head>
@@ -2399,23 +2410,23 @@ window.alert=message=>{void dogeAlert(message);};
   const ganji='갑을병정무기경신임계'[t]+'자축인묘진사오미신유술해'[a];
   $('#nyAnimal').textContent=document.documentElement.lang==='en'? 'Year of the '+en+' '+english[a]:ganji+'년 | '+ko+' '+names[a]+'의 해';
  }
- function draw(pair,value,animate){
-  if(pair.dataset.value===value)return;
-  pair.dataset.value=value;
+ const formatTime=s=>[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0'));
+ const leaf=(v,cls='')=>'<div class="leaf '+cls+'" data-value="'+v+'"></div>';
+ function draw(pair,value,next,remaining){
   if(pair.childElementCount!==value.length){
    pair.innerHTML='<div class="tile"></div>'.repeat(value.length);
   }
+  pair.dataset.value=value;
+  next=next.padStart(value.length,'0');
   Array.from(pair.children).forEach((tile,i)=>{
-   const prev=tile.dataset.value,d=value[i];
-   if(prev===d)return;
+   const d=value[i],target=remaining?next[i]:d;
+   if(tile.dataset.value===d&&tile.dataset.target===target)return;
    tile.dataset.value=d;
-   const leaf=(v,cls)=>'<div class="leaf '+cls+'" data-value="'+v+'"></div>';
-   const flip=animate&&prev&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
-   tile.innerHTML=leaf(d,'')+leaf(flip?prev:d,'lower')+(flip?leaf(prev,'outgoing')+leaf(d,'lower incoming'):'');
-   if(flip)tile.lastChild.onanimationend=()=>{
-    tile.children[1].dataset.value=d;
-    tile.lastChild.remove();tile.lastChild.remove();
-   };
+   tile.dataset.target=target;
+   tile.innerHTML=leaf(target)+leaf(d,'lower');
+   if(target===d)return;
+   tile.style.setProperty('--turn',remaining+'ms');
+   tile.insertAdjacentHTML('beforeend','<div class="cast"></div><div class="flap">'+leaf(d)+leaf(target,'lower')+'</div>');
   });
  }
  let timeout;
@@ -2451,9 +2462,11 @@ window.alert=message=>{void dogeAlert(message);};
    const s=Math.max(0,Math.ceil((date(y)-kst)/1000));
    clock.hidden=!s;now.hidden=!!s;
    if(!s||hidden)return;
-   const values=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0'));
+   // Start the moving leaves before the boundary. Commit the count at landing.
+   const values=formatTime(s),next=formatTime(s-1),remaining=1000-kst%1000;
+   const turning=remaining<=660&&page.classList.contains('active')&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
    clock.parentElement.classList.toggle('three',values[0].length>2);
-   units.forEach((pair,j)=>draw(pair,values[j],page.classList.contains('active')));
+   units.forEach((pair,j)=>draw(pair,values[j],next[j],turning?remaining:0));
    clock.setAttribute('aria-label',values.map((v,j)=>v+units[j].nextSibling.textContent).join(' '));
   };
  });
@@ -2461,7 +2474,8 @@ window.alert=message=>{void dogeAlert(message);};
   clearTimeout(timeout);
   const kst=Date.now()+32400000;
   timers.forEach(update=>update(kst));
-  if(!document.hidden)timeout=setTimeout(tick,1000-kst%1000);
+  const phase=kst%1000;
+  if(!document.hidden)timeout=setTimeout(tick,(phase<340?340:1000)-phase);
  }
  document.addEventListener('visibilitychange',tick);
  window.addEventListener('pageshow',tick);
