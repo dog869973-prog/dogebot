@@ -1201,21 +1201,10 @@ html[data-background=christmas] body{
 
 .wood .tile{perspective:2.75em}
 .wood .tile:has(.flap){z-index:2}
-.wood .flap{position:absolute;inset:0 0 50%;transform-origin:center bottom;transform-style:preserve-3d;z-index:3;animation:scoreTurn var(--turn) linear both}
-.wood .flap .leaf{height:100%;top:0;transform:translateZ(.015em)}
-.wood .flap .lower{transform-origin:center;transform:rotateX(180deg) translateZ(.015em)}
-.wood .flap:after{content:"";position:absolute;top:-.015em;left:4%;width:92%;height:.03em;background:linear-gradient(#f8ce8e,#884522);transform:rotateX(90deg)}
-.wood .flap .leaf:after,.wood .cast{content:"";position:absolute;inset:0;background:#351b0a;border-radius:inherit;pointer-events:none;animation:scoreShade var(--turn) linear both}
-.wood .cast{top:50%;z-index:1;background:linear-gradient(#2b1305,#48240d77);animation-name:scoreCast}
-@keyframes scoreTurn{
- 0%{transform:rotateX(0);animation-timing-function:cubic-bezier(.45,0,.78,.54)}
- 50%{transform:rotateX(-90deg);animation-timing-function:cubic-bezier(.29,.4,.69,.87)}
- 84%{transform:rotateX(-180deg);animation-timing-function:ease-out}
- 92%{transform:rotateX(-162deg);animation-timing-function:ease-in}
- 100%{transform:rotateX(-180deg)}
-}
-@keyframes scoreShade{0%,84%,100%{opacity:0}50%{opacity:.46}92%{opacity:.08}}
-@keyframes scoreCast{0%,100%{opacity:0}50%{opacity:.74}84%{opacity:.2}}
+
+.wood .leaf.flap{z-index:3;will-change:transform;backface-visibility:visible;outline:1px solid #6f3619;box-shadow:0 .035em .01em #854422,0 .1em .14em #1b0b0599,inset 0 .023em #fff9}
+.wood .cast{position:absolute;inset:50% 0 0;z-index:1;background:linear-gradient(#2b1305,#48240d77);border-radius:0 0 .075em .075em}
+.wood .recess{background-color:#bc804a;box-shadow:inset 0 .07em .12em #381500ab}
 #xmNow{display:block;font:900 clamp(68px,21cqw,137px)/1.1 Inter,sans-serif;color:#ffda87;margin-top:24px}
 #page-christmas [hidden]{display:none!important}
 </style></head>
@@ -1336,7 +1325,7 @@ window.alert=message=>{void dogeAlert(message);};
             <button type="button" class="theme-option" data-theme-mode="dark" aria-pressed="false">다크</button>
             <button type="button" class="theme-option" data-theme-mode="white" aria-pressed="false">화이트</button>
             <button type="button" class="theme-option" data-theme-mode="system" aria-pressed="false">시스템</button>
-          </div><p class="settings-label">카운트다운 표시</p><div class="seasonSetting">크리스마스<div role="group" aria-label="크리스마스 표시" id="mode-christmas"><button type="button" class="theme-option" data-mode="auto">자동</button><button type="button" class="theme-option" data-mode="on">켜기</button><button type="button" class="theme-option" data-mode="off">끄기</button></div></div><div class="seasonSetting">새해<div role="group" aria-label="새해 표시" id="mode-newyear"><button type="button" class="theme-option" data-mode="auto">자동</button><button type="button" class="theme-option" data-mode="on">켜기</button><button type="button" class="theme-option" data-mode="off">끄기</button></div></div><p class="settings-label" style="margin:10px 0 16px">자동 | 한 달 전부터 당일까지 (KST)</p><div class="bg-settings"><button type="button" id="xmPick" aria-pressed="false" data-i18n="xmPick">눈 내리는 크리스마스</button><p class="settings-label">배경 색 설정</p><div class="bg-palette" role="group" aria-label="배경 색상 팔레트"><button type="button" class="bg-swatch" data-rgb="255,193,193" style="--swatch:rgb(255,193,193)" title="연한 빨강" aria-label="연한 빨강" aria-pressed="false"><i aria-hidden="true"></i><span>연빨</span></button><button type="button" class="bg-swatch" data-rgb="225,62,62" style="--swatch:rgb(225,62,62)" title="빨강" aria-label="빨강" aria-pressed="false"><i aria-hidden="true"></i><span>빨</span></button><button type="button" class="bg-swatch" data-rgb="255,210,166" style="--swatch:rgb(255,210,166)" title="연한 주황" aria-label="연한 주황" aria-pressed="false"><i aria-hidden="true"></i><span>연주</span></button><button type="button" class="bg-swatch" data-rgb="239,145,45" style="--swatch:rgb(239,145,45)" title="주황" aria-label="주황" aria-pressed="false"><i aria-hidden="true"></i><span>주</span></button><button type="button" class="bg-swatch" data-rgb="255,244,177" style="--swatch:rgb(255,244,177)" title="연한 노랑" aria-label="연한 노랑" aria-pressed="false"><i aria-hidden="true"></i><span>연노</span></button><button type="button" class="bg-swatch" data-rgb="242,212,62" style="--swatch:rgb(242,212,62)" title="노랑" aria-label="노랑" aria-pressed="false"><i aria-hidden="true"></i><span>노</span></button><button type="button" class="bg-swatch" data-rgb="200,231,185" style="--swatch:rgb(200,231,185)" title="연한 초록" aria-label="연한 초록" aria-pressed="false"><i aria-hidden="true"></i><span>연초</span></button><button type="button" class="bg-swatch" data-rgb="68,143,72" style="--swatch:rgb(68,143,72)" title="초록" aria-label="초록" aria-pressed="false"><i aria-hidden="true"></i><span>초</span></button><button type="button" class="bg-swatch" data-rgb="188,219,247" style="--swatch:rgb(188,219,247)" title="연한 파랑" aria-label="연한 파랑" aria-pressed="false"><i aria-hidden="true"></i><span>연파</span></button><button type="button" class="bg-swatch" data-rgb="55,132,211" style="--swatch:rgb(55,132,211)" title="파랑" aria-label="파랑" aria-pressed="false"><i aria-hidden="true"></i><span>파</span></button><button type="button" class="bg-swatch" data-rgb="173,185,220" style="--swatch:rgb(173,185,220)" title="연한 남색" aria-label="연한 남색" aria-pressed="false"><i aria-hidden="true"></i><span>연남</span></button><button type="button" class="bg-swatch" data-rgb="29,50,102" style="--swatch:rgb(29,50,102)" title="남색" aria-label="남색" aria-pressed="false"><i aria-hidden="true"></i><span>남</span></button><button type="button" class="bg-swatch" data-rgb="207,178,234" style="--swatch:rgb(207,178,234)" title="연한 보라" aria-label="연한 보라" aria-pressed="false"><i aria-hidden="true"></i><span>연보</span></button><button type="button" class="bg-swatch" data-rgb="117,66,166" style="--swatch:rgb(117,66,166)" title="보라" aria-label="보라" aria-pressed="false"><i aria-hidden="true"></i><span>보</span></button><button type="button" class="bg-swatch" data-rgb="250,203,223" style="--swatch:rgb(250,203,223)" title="연한 핑크" aria-label="연한 핑크" aria-pressed="false"><i aria-hidden="true"></i><span>연핑</span></button><button type="button" class="bg-swatch" data-rgb="239,114,167" style="--swatch:rgb(239,114,167)" title="핑크" aria-label="핑크" aria-pressed="false"><i aria-hidden="true"></i><span>핑</span></button><button type="button" class="bg-swatch" data-rgb="228,172,202" style="--swatch:rgb(228,172,202)" title="연한 자홍색" aria-label="연한 자홍색" aria-pressed="false"><i aria-hidden="true"></i><span>연자</span></button><button type="button" class="bg-swatch" data-rgb="181,38,98" style="--swatch:rgb(181,38,98)" title="자홍색" aria-label="자홍색" aria-pressed="false"><i aria-hidden="true"></i><span>자</span></button><button type="button" class="bg-swatch" data-rgb="236,238,237" style="--swatch:rgb(236,238,237)" title="연한 회색" aria-label="연한 회색" aria-pressed="false"><i aria-hidden="true"></i><span>연회</span></button><button type="button" class="bg-swatch" data-rgb="135,142,138" style="--swatch:rgb(135,142,138)" title="회색" aria-label="회색" aria-pressed="false"><i aria-hidden="true"></i><span>회</span></button><button type="button" class="bg-swatch" data-rgb="21,25,22" style="--swatch:rgb(21,25,22)" title="검정색" aria-label="검정색" aria-pressed="false"><i aria-hidden="true"></i><span>검정</span></button><button type="button" class="bg-swatch" data-rgb="255,255,255" style="--swatch:rgb(255,255,255)" title="하얀색" aria-label="하얀색" aria-pressed="false"><i aria-hidden="true"></i><span>하양</span></button></div><p id="bgAccessNotice" class="bg-note" role="status"></p><button class="ds-btn" id="bgReset" type="button" style="margin:10px 0 18px">테마 기본 배경으로</button><p class="settings-label">또는 커스텀 색상 지정 (RGB)</p><div class="rgb-editor"><div><div id="rgbSpectrum" class="rgb-spectrum" role="slider" tabindex="0" aria-label="색상판: 좌우로 채도, 위아래로 밝기 조절" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="채도와 밝기"><span id="rgbMarker" class="rgb-marker"></span></div><label class="rgb-hue-label" for="rgbHue">색상<input id="rgbHue" class="rgb-hue" type="range" min="0" max="360" step="1" value="45" aria-label="색상 (색상환 각도)"></label></div><div><label class="rgb-hex-label">HEX<input id="bgHex" class="rgb-hex" type="text" value="#F7F7F4" maxlength="7" spellcheck="false" aria-label="HEX 색상 코드"></label><div id="rgbControls" class="rgb-controls"><label>R<input id="bgR" type="number" min="0" max="255" step="1" value="247" inputmode="numeric" aria-label="빨강 R"></label><label>G<input id="bgG" type="number" min="0" max="255" step="1" value="247" inputmode="numeric" aria-label="초록 G"></label><label>B<input id="bgB" type="number" min="0" max="255" step="1" value="244" inputmode="numeric" aria-label="파랑 B"></label></div><div class="rgb-preview-label">미리보기</div><span id="rgbPreview" class="rgb-preview" role="img" aria-label="RGB 색상 미리보기"></span></div></div><output id="rgbValue" class="rgb-value" aria-live="polite"></output><div class="rgb-actions"><button id="rgbApply" class="ds-btn" type="button">적용</button></div><p id="rgbInputNotice" class="bg-note" role="status"></p><p id="rgbTrialNotice" class="trial-note">*이 기능은 곧 유료로 전환됩니다! (남은 기간: -)</p></div><div class="ui-color-settings" id="uiColorSettings"><p class="settings-label">UI 색상 설정</p><p class="bg-note">원하는 UI 색을 색상표·HEX·RGB로 직접 정해요. 글씨는 같은 색 계열의 어두운 색으로 자동 조정하며, 어두운 UI는 흰색, 밝은 무채색 UI는 검정색으로 표시해요.</p><div class="rgb-controls"><label>색상<input type="color" id="uiColorPicker" value="#29302A" aria-label="UI 색상 선택"></label><label>HEX<input id="uiColorHex" value="#29302A" maxlength="7" aria-label="UI HEX 색상"></label></div><div class="rgb-controls"><label>R<input id="uiColorR" type="number" min="0" max="255" value="41"></label><label>G<input id="uiColorG" type="number" min="0" max="255" value="48"></label><label>B<input id="uiColorB" type="number" min="0" max="255" value="42"></label></div><div id="uiColorPreview" style="padding:12px;border-radius:8px;margin:12px 0">UI 색상 미리보기</div><div class="ds-actions" style="flex-wrap:wrap"><button class="ds-btn" type="button" id="uiColorApply">UI 색상 적용</button><button class="ds-btn" type="button" id="uiColorFromBg">배경보다 조금 어둡게</button><button class="ds-btn" type="button" id="uiColorReset">테마 기본 UI로</button></div><p class="bg-note" id="uiColorNotice" role="status">이 브라우저에 저장됩니다.</p></div><div class="settings-language"><p class="settings-label">언어</p>
+          </div><p class="settings-label">카운트다운 표시</p><div class="seasonSetting">크리스마스<div role="group" aria-label="크리스마스 표시" id="mode-christmas"><button type="button" class="theme-option" data-mode="auto">자동</button><button type="button" class="theme-option" data-mode="on">켜기</button><button type="button" class="theme-option" data-mode="off">끄기</button></div></div><div class="seasonSetting">새해<div role="group" aria-label="새해 표시" id="mode-newyear"><button type="button" class="theme-option" data-mode="auto">자동</button><button type="button" class="theme-option" data-mode="on">켜기</button><button type="button" class="theme-option" data-mode="off">끄기</button></div></div><div class="seasonSetting">숫자판 넘김<div id="dogeFlipSwitch" role="group" aria-label="숫자판 넘김"><button class="theme-option" type="button" data-flip="on">켜기</button><button class="theme-option" type="button" data-flip="off">끄기</button></div></div><p class="settings-label" style="margin:10px 0 16px">자동 | 한 달 전부터 당일까지 (KST)</p><div class="bg-settings"><button type="button" id="xmPick" aria-pressed="false" data-i18n="xmPick">눈 내리는 크리스마스</button><p class="settings-label">배경 색 설정</p><div class="bg-palette" role="group" aria-label="배경 색상 팔레트"><button type="button" class="bg-swatch" data-rgb="255,193,193" style="--swatch:rgb(255,193,193)" title="연한 빨강" aria-label="연한 빨강" aria-pressed="false"><i aria-hidden="true"></i><span>연빨</span></button><button type="button" class="bg-swatch" data-rgb="225,62,62" style="--swatch:rgb(225,62,62)" title="빨강" aria-label="빨강" aria-pressed="false"><i aria-hidden="true"></i><span>빨</span></button><button type="button" class="bg-swatch" data-rgb="255,210,166" style="--swatch:rgb(255,210,166)" title="연한 주황" aria-label="연한 주황" aria-pressed="false"><i aria-hidden="true"></i><span>연주</span></button><button type="button" class="bg-swatch" data-rgb="239,145,45" style="--swatch:rgb(239,145,45)" title="주황" aria-label="주황" aria-pressed="false"><i aria-hidden="true"></i><span>주</span></button><button type="button" class="bg-swatch" data-rgb="255,244,177" style="--swatch:rgb(255,244,177)" title="연한 노랑" aria-label="연한 노랑" aria-pressed="false"><i aria-hidden="true"></i><span>연노</span></button><button type="button" class="bg-swatch" data-rgb="242,212,62" style="--swatch:rgb(242,212,62)" title="노랑" aria-label="노랑" aria-pressed="false"><i aria-hidden="true"></i><span>노</span></button><button type="button" class="bg-swatch" data-rgb="200,231,185" style="--swatch:rgb(200,231,185)" title="연한 초록" aria-label="연한 초록" aria-pressed="false"><i aria-hidden="true"></i><span>연초</span></button><button type="button" class="bg-swatch" data-rgb="68,143,72" style="--swatch:rgb(68,143,72)" title="초록" aria-label="초록" aria-pressed="false"><i aria-hidden="true"></i><span>초</span></button><button type="button" class="bg-swatch" data-rgb="188,219,247" style="--swatch:rgb(188,219,247)" title="연한 파랑" aria-label="연한 파랑" aria-pressed="false"><i aria-hidden="true"></i><span>연파</span></button><button type="button" class="bg-swatch" data-rgb="55,132,211" style="--swatch:rgb(55,132,211)" title="파랑" aria-label="파랑" aria-pressed="false"><i aria-hidden="true"></i><span>파</span></button><button type="button" class="bg-swatch" data-rgb="173,185,220" style="--swatch:rgb(173,185,220)" title="연한 남색" aria-label="연한 남색" aria-pressed="false"><i aria-hidden="true"></i><span>연남</span></button><button type="button" class="bg-swatch" data-rgb="29,50,102" style="--swatch:rgb(29,50,102)" title="남색" aria-label="남색" aria-pressed="false"><i aria-hidden="true"></i><span>남</span></button><button type="button" class="bg-swatch" data-rgb="207,178,234" style="--swatch:rgb(207,178,234)" title="연한 보라" aria-label="연한 보라" aria-pressed="false"><i aria-hidden="true"></i><span>연보</span></button><button type="button" class="bg-swatch" data-rgb="117,66,166" style="--swatch:rgb(117,66,166)" title="보라" aria-label="보라" aria-pressed="false"><i aria-hidden="true"></i><span>보</span></button><button type="button" class="bg-swatch" data-rgb="250,203,223" style="--swatch:rgb(250,203,223)" title="연한 핑크" aria-label="연한 핑크" aria-pressed="false"><i aria-hidden="true"></i><span>연핑</span></button><button type="button" class="bg-swatch" data-rgb="239,114,167" style="--swatch:rgb(239,114,167)" title="핑크" aria-label="핑크" aria-pressed="false"><i aria-hidden="true"></i><span>핑</span></button><button type="button" class="bg-swatch" data-rgb="228,172,202" style="--swatch:rgb(228,172,202)" title="연한 자홍색" aria-label="연한 자홍색" aria-pressed="false"><i aria-hidden="true"></i><span>연자</span></button><button type="button" class="bg-swatch" data-rgb="181,38,98" style="--swatch:rgb(181,38,98)" title="자홍색" aria-label="자홍색" aria-pressed="false"><i aria-hidden="true"></i><span>자</span></button><button type="button" class="bg-swatch" data-rgb="236,238,237" style="--swatch:rgb(236,238,237)" title="연한 회색" aria-label="연한 회색" aria-pressed="false"><i aria-hidden="true"></i><span>연회</span></button><button type="button" class="bg-swatch" data-rgb="135,142,138" style="--swatch:rgb(135,142,138)" title="회색" aria-label="회색" aria-pressed="false"><i aria-hidden="true"></i><span>회</span></button><button type="button" class="bg-swatch" data-rgb="21,25,22" style="--swatch:rgb(21,25,22)" title="검정색" aria-label="검정색" aria-pressed="false"><i aria-hidden="true"></i><span>검정</span></button><button type="button" class="bg-swatch" data-rgb="255,255,255" style="--swatch:rgb(255,255,255)" title="하얀색" aria-label="하얀색" aria-pressed="false"><i aria-hidden="true"></i><span>하양</span></button></div><p id="bgAccessNotice" class="bg-note" role="status"></p><button class="ds-btn" id="bgReset" type="button" style="margin:10px 0 18px">테마 기본 배경으로</button><p class="settings-label">또는 커스텀 색상 지정 (RGB)</p><div class="rgb-editor"><div><div id="rgbSpectrum" class="rgb-spectrum" role="slider" tabindex="0" aria-label="색상판: 좌우로 채도, 위아래로 밝기 조절" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="채도와 밝기"><span id="rgbMarker" class="rgb-marker"></span></div><label class="rgb-hue-label" for="rgbHue">색상<input id="rgbHue" class="rgb-hue" type="range" min="0" max="360" step="1" value="45" aria-label="색상 (색상환 각도)"></label></div><div><label class="rgb-hex-label">HEX<input id="bgHex" class="rgb-hex" type="text" value="#F7F7F4" maxlength="7" spellcheck="false" aria-label="HEX 색상 코드"></label><div id="rgbControls" class="rgb-controls"><label>R<input id="bgR" type="number" min="0" max="255" step="1" value="247" inputmode="numeric" aria-label="빨강 R"></label><label>G<input id="bgG" type="number" min="0" max="255" step="1" value="247" inputmode="numeric" aria-label="초록 G"></label><label>B<input id="bgB" type="number" min="0" max="255" step="1" value="244" inputmode="numeric" aria-label="파랑 B"></label></div><div class="rgb-preview-label">미리보기</div><span id="rgbPreview" class="rgb-preview" role="img" aria-label="RGB 색상 미리보기"></span></div></div><output id="rgbValue" class="rgb-value" aria-live="polite"></output><div class="rgb-actions"><button id="rgbApply" class="ds-btn" type="button">적용</button></div><p id="rgbInputNotice" class="bg-note" role="status"></p><p id="rgbTrialNotice" class="trial-note">*이 기능은 곧 유료로 전환됩니다! (남은 기간: -)</p></div><div class="ui-color-settings" id="uiColorSettings"><p class="settings-label">UI 색상 설정</p><p class="bg-note">원하는 UI 색을 색상표·HEX·RGB로 직접 정해요. 글씨는 같은 색 계열의 어두운 색으로 자동 조정하며, 어두운 UI는 흰색, 밝은 무채색 UI는 검정색으로 표시해요.</p><div class="rgb-controls"><label>색상<input type="color" id="uiColorPicker" value="#29302A" aria-label="UI 색상 선택"></label><label>HEX<input id="uiColorHex" value="#29302A" maxlength="7" aria-label="UI HEX 색상"></label></div><div class="rgb-controls"><label>R<input id="uiColorR" type="number" min="0" max="255" value="41"></label><label>G<input id="uiColorG" type="number" min="0" max="255" value="48"></label><label>B<input id="uiColorB" type="number" min="0" max="255" value="42"></label></div><div id="uiColorPreview" style="padding:12px;border-radius:8px;margin:12px 0">UI 색상 미리보기</div><div class="ds-actions" style="flex-wrap:wrap"><button class="ds-btn" type="button" id="uiColorApply">UI 색상 적용</button><button class="ds-btn" type="button" id="uiColorFromBg">배경보다 조금 어둡게</button><button class="ds-btn" type="button" id="uiColorReset">테마 기본 UI로</button></div><p class="bg-note" id="uiColorNotice" role="status">이 브라우저에 저장됩니다.</p></div><div class="settings-language"><p class="settings-label">언어</p>
           <div class="lang-opt" data-lang="ko"><span class="lang-flag">🇰🇷</span>한국어</div>
           <div class="lang-opt" data-lang="en"><span class="lang-flag">🇺🇸</span>English</div>
           <div class="lang-opt" data-lang="ja"><span class="lang-flag">🇯🇵</span>日本語</div>
@@ -2412,6 +2401,44 @@ window.alert=message=>{void dogeAlert(message);};
  }
  const formatTime=s=>[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0'));
  const leaf=(v,cls='')=>'<div class="leaf '+cls+'" data-value="'+v+'"></div>';
+
+ const flipSwitch=$('#dogeFlipSwitch');
+ let motion=true;
+ try{motion=localStorage.getItem('doge.flip.enabled')!=='off'}catch{}
+ function showMotion(){
+  for(const b of flipSwitch.children)b.setAttribute('aria-pressed',String((b.dataset.flip==='on')===motion));
+ }
+ flipSwitch.onclick=e=>{
+  e.stopPropagation();
+  if(!e.target.dataset.flip)return;
+  motion=e.target.dataset.flip==='on';
+  try{localStorage.setItem('doge.flip.enabled',e.target.dataset.flip)}catch{}
+  showMotion();tick();
+ };
+ showMotion();
+ // Move the printed half directly, even if CSS animations are disabled.
+ function startTurn(tile,d){
+  tile.innerHTML=leaf('','recess')+leaf(d,'lower')+'<div class="cast"></div>'+leaf(d,'flap');
+  const flap=tile.lastChild,shade=flap.previousSibling,base=tile.firstChild;
+  function frame(){
+   if(!flap.isConnected)return;
+   const ms=Date.now()%1000;
+   if(ms<260){queueMicrotask(tick);return}
+   const t=(ms-260)/740;
+   const angle=t<.84?180*Math.pow(t/.84,1.32):180-19*Math.sin(Math.PI*(t-.84)/.16);
+   const back=angle>=90;
+   flap.classList.toggle('lower',back);
+   base.dataset.value=back?d:'';
+   base.classList.toggle('recess',!back);
+   const tilt=back?180-angle:-angle;
+   const lift=Math.sin(angle*Math.PI/180);
+   flap.style.transform='rotateX('+tilt+'deg) scaleX('+(1+lift*.055)+')';
+   flap.style.filter='brightness('+(1-.32*lift)+')';
+   shade.style.opacity=String(.76*lift);
+   if(!document.hidden)requestAnimationFrame(frame);
+  }
+  frame();
+ }
  function draw(pair,value,next,remaining){
   if(pair.childElementCount!==value.length){
    pair.innerHTML='<div class="tile"></div>'.repeat(value.length);
@@ -2425,8 +2452,7 @@ window.alert=message=>{void dogeAlert(message);};
    tile.dataset.target=target;
    tile.innerHTML=leaf(d)+leaf(d,'lower');
    if(target===d)return;
-   tile.style.setProperty('--turn',remaining+'ms');
-   tile.insertAdjacentHTML('beforeend','<div class="cast"></div><div class="flap">'+leaf(d)+leaf(d,'lower')+'</div>');
+   startTurn(tile,d);
   });
  }
  let timeout;
@@ -2461,10 +2487,10 @@ window.alert=message=>{void dogeAlert(message);};
    if(stamp!==last){last=stamp;year.textContent=y;if(i)artwork(y)}
    const s=Math.max(0,Math.ceil((date(y)-kst)/1000));
    clock.hidden=!s;now.hidden=!!s;
-   if(!s||hidden)return;
+   if(!s||hidden){clock.querySelectorAll('.flap').forEach(f=>{f.parentElement.removeAttribute('data-target');f.remove()});return}
    // Start the moving leaves before the boundary. Commit the count at landing.
    const values=formatTime(s),next=formatTime(s-1),remaining=1000-kst%1000;
-   const turning=remaining<=660&&page.classList.contains('active')&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+   const turning=motion&&remaining<=740&&page.classList.contains('active')&&!document.hidden;
    clock.parentElement.classList.toggle('three',values[0].length>2);
    units.forEach((pair,j)=>draw(pair,values[j],next[j],turning?remaining:0));
    clock.setAttribute('aria-label',values.map((v,j)=>v+units[j].nextSibling.textContent).join(' '));
@@ -2475,7 +2501,7 @@ window.alert=message=>{void dogeAlert(message);};
   const kst=Date.now()+32400000;
   timers.forEach(update=>update(kst));
   const phase=kst%1000;
-  if(!document.hidden)timeout=setTimeout(tick,(phase<340?340:1000)-phase);
+  if(!document.hidden)timeout=setTimeout(tick,(phase<260?260:1000)-phase);
  }
  document.addEventListener('visibilitychange',tick);
  window.addEventListener('pageshow',tick);
@@ -6502,8 +6528,6 @@ dsHash();dsRefreshAuth();
 </body>
 </html>
 
-
-
   
 
-  
+
