@@ -2423,10 +2423,10 @@ window.alert=message=>{void dogeAlert(message);};
    if(tile.dataset.value===d&&tile.dataset.target===target)return;
    tile.dataset.value=d;
    tile.dataset.target=target;
-   tile.innerHTML=leaf(target)+leaf(d,'lower');
+   tile.innerHTML=leaf(d)+leaf(d,'lower');
    if(target===d)return;
    tile.style.setProperty('--turn',remaining+'ms');
-   tile.insertAdjacentHTML('beforeend','<div class="cast"></div><div class="flap">'+leaf(d)+leaf(target,'lower')+'</div>');
+   tile.insertAdjacentHTML('beforeend','<div class="cast"></div><div class="flap">'+leaf(d)+leaf(d,'lower')+'</div>');
   });
  }
  let timeout;
@@ -6506,4 +6506,3 @@ dsHash();dsRefreshAuth();
   
 
   
-
